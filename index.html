@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel Web — Spreadsheet</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<header class="titlebar">
+  <div class="brand"><span class="excel-mark">▦</span><span>Excel Web</span></div>
+  <div class="file-title"><input id="workbookName" value="Book1" aria-label="Workbook name"><span>.xlsx</span><span class="saved" id="saveStatus">Saved</span></div>
+  <div class="title-actions"><button id="helpBtn" title="Help">?</button><button id="downloadBtn" class="green">Download</button></div>
+</header>
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="Home">Home</button><button class="tab" data-tab="Insert">Insert</button><button class="tab" data-tab="Page Layout">Page Layout</button><button class="tab" data-tab="Formulas">Formulas</button><button class="tab" data-tab="Data">Data</button><button class="tab" data-tab="Review">Review</button><button class="tab" data-tab="View">View</button>
+</nav>
+<section class="ribbon" id="ribbon">
+  <div class="group"><div class="tools"><button data-action="cut">✂</button><button data-action="copy">▢</button><button data-action="paste">▣</button></div><small>Clipboard</small></div>
+  <div class="group"><div class="tools"><select id="fontName"><option>Arial</option><option>Calibri</option><option>Times New Roman</option><option>Courier New</option></select><select id="fontSize"><option>10</option><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>24</option><option>36</option></select><button data-format="bold"><b>B</b></button><button data-format="italic"><i>I</i></button><button data-format="underline"><u>U</u></button><input type="color" id="fontColor" title="Font colour" value="#000000"><input type="color" id="fillColor" title="Fill colour" value="#ffffff"></div><small>Font</small></div>
+  <div class="group"><div class="tools"><button data-format="left">☰</button><button data-format="center">≡</button><button data-format="right">☷</button><button data-format="wrap">↩</button><button data-action="merge">Merge</button></div><small>Alignment</small></div>
+  <div class="group"><div class="tools"><select id="numberFormat"><option value="General">General</option><option value="0.00">Number (2 decimals)</option><option value="$">Currency ($)</option><option value="%">Percentage</option></select><button data-format="borders">▦</button><button data-action="clear">Clear</button></div><small>Number / Cells</small></div>
+  <div class="group"><div class="tools"><button data-action="sum">∑ AutoSum</button><button data-action="sort">A↓Z</button><button data-action="filter">Filter</button><button data-action="chart">Chart</button></div><small>Editing</small></div>
+  <div class="group"><div class="tools"><button id="addSheetTop">＋ Sheet</button><button id="importBtn">Open</button><button id="exportCsv">CSV</button></div><small>Workbook</small></div>
+</section>
+<div class="formula-row">
+  <input id="nameBox" value="A1" aria-label="Cell reference">
+  <span class="fx">fx</span><input id="formulaInput" placeholder="Enter a value or formula (e.g. =SUM(A1:A5))" aria-label="Formula bar">
+</div>
+<main class="grid-wrap" id="gridWrap"><table id="sheetGrid" aria-label="Spreadsheet"></table></main>
+<footer class="bottom">
+  <div class="sheet-controls"><button id="sheetMenu" title="All sheets">☰</button><button id="prevSheet">‹</button><button id="nextSheet">›</button><div id="sheetTabs"></div><button id="addSheet">＋</button></div>
+  <div class="status"><span id="selectionStatus">Ready</span><span id="sumStatus"></span><label>− <input id="zoom" type="range" min="70" max="150" value="100"> +</label><span id="zoomValue">100%</span></div>
+</footer>
+<input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
+<div id="toast" class="toast"></div>
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><h2 id="modalTitle">Chart</h2><div id="modalBody"></div></div></div>
+<script src="app.js"></script>
+</body></html>
